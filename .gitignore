@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+bin/
+lib/
+share/
+
+# Environment Variables
+.env
+
+# AI Models (large files)
+*.pth
+*.task
+
+# IDEs
+.idea/
+.vscode/
+
+# Project Specific
+Data/
+Sign Language Recognition/__pycache__/
+voice_iot_mvp/__pycache__/

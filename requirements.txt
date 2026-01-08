@@ -1,0 +1,23 @@
+# --- Sign Language Recognition Dependencies ---
+opencv-python
+mediapipe
+torch
+torchvision
+pandas
+numpy
+
+# --- Voice Agent & LangGraph Dependencies ---
+langgraph
+openai
+python-dotenv
+
+# --- Audio (STT/TTS) Dependencies ---
+speechrecognition
+pyaudio
+pyttsx3
+
+# --- Hardware / IoT Dependencies ---
+pyserial
+
+
+
