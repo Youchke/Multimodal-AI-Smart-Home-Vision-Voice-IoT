@@ -13,7 +13,6 @@ share/
 .env
 
 # AI Models (large files)
-*.pth
 *.task
 
 # IDEs
@@ -21,6 +20,5 @@ share/
 .vscode/
 
 # Project Specific
-Data/
 Sign Language Recognition/__pycache__/
 voice_iot_mvp/__pycache__/
