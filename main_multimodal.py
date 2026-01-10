@@ -3,6 +3,9 @@ import os
 import cv2
 import time
 import threading
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # Add directories to path to allow cross-imports
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), 'Sign Language Recognition')))
