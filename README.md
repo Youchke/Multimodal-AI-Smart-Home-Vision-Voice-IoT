@@ -7,10 +7,11 @@ Ce projet est un système complet de "Maison Intelligente" capable de comprendre
 ## 🌟 Caractéristiques principales
 
 - **Vision (SLR)** : Reconnaissance en temps réel de l'alphabet (SIB-I) via MediaPipe et un modèle CNN personnalisé.
-- **Voix (STT)** : Traitement asynchrone des commandes vocales en français.
+- **Voix (STT + Biométrie)** : Traitement asynchrone des commandes vocales avec **vérification de l'identité du locuteur** (Speaker Verification).
+- **Interface Web** : Dashboard interactif en temps réel (FastAPI + Socket.io) pour le monitoring et le contrôle manuel.
 - **Cerveau IA** : Orchestration intelligente via LangGraph (OpenAI/GPT) capable de décider d'actions complexes.
 - **Contrôle IoT** : Pilotage de LED, Servomoteur (porte) et Capteurs de température via Arduino.
-- **Mode Multimodal** : La vision et l'audio fonctionnent en simultané sans blocage.
+- **Mode Multimodal** : Vision, Audio et Interface Web fonctionnent en simultané sans blocage.
 
 ---
 
@@ -21,23 +22,31 @@ graph TD
     subgraph "Entrées (Inputs)"
         Cam[Caméra]
         Mic[Microphone]
+        Dash_In[Interface Web : Boutons]
     end
 
     subgraph "Traitement (Logic)"
         V_Eng[VisionEngine : SLR]
-        V_Thread[VoiceThread : Listening]
+        V_Thread[VoiceThread : Listening + Verification]
         LG[Agent LangGraph : Decision]
+        D_Srv[Dashboard Server : FastAPI]
     end
 
     subgraph "Sorties (Outputs)"
         Ard[Arduino : Matériel]
         TTS[Synthèse Vocale]
+        Dash_Out[Dashboard Web : Feedback]
     end
 
     Cam --> V_Eng --> LG
     Mic --> V_Thread --> LG
+    Dash_In --> D_Srv --> LG
     LG --> Ard
     LG --> TTS
+    LG --> D_Srv
+    V_Eng --> D_Srv
+    V_Thread --> D_Srv
+    D_Srv --> Dash_Out
 ```
 
 ---
@@ -89,8 +98,22 @@ Placez votre main face à la caméra et maintenez le signe pendant **1 seconde**
 - **C** : Fermer la porte.
 - **T** : Demander la température.
 
-### Commandes Vocales
-Parlez simplement à votre micro (ex: *"Peux-tu ouvrir la porte ?"*). L'IA traitera votre demande et répondra vocalement.
+### Commandes Vocales & Sécurité
+Parlez simplement à votre micro (ex: *"Peux-tu ouvrir la porte ?"*). 
+> [!IMPORTANT]
+> Le système inclut une **vérification du locuteur**. Si votre voix n'est pas reconnue/autorisée, l'accès sera refusé.
+
+![Accès refusé](docs/porte_refuse.png)
+
+---
+
+## 🖥️ Interface de Contrôle (Dashboard)
+
+Une interface web moderne est disponible pour monitorer le système en temps réel.
+- **URL** : `http://localhost:8000/dashboard`
+- **Fonctionnalités** : Flux vidéo en direct, logs d'activité, état des capteurs et contrôle manuel des équipements.
+
+![Dashboard Interface](docs/interface_temperature.png)
 
 ---
 

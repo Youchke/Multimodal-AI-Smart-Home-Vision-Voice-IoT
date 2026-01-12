@@ -19,5 +19,12 @@ pyttsx3
 # --- Hardware / IoT Dependencies ---
 pyserial
 
+# --- Dashboard & Multimodal Integration ---
+fastapi
+uvicorn
+python-socketio
+python-socketio[client]
 
+huggingface_hub==0.23.0
+speechbrain
 

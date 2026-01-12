@@ -18,18 +18,21 @@ def _set_french_voice():
 _set_french_voice()
 
 
-def listen() -> str:
-    """Capture voice input and transcribe to text (French)."""
+def listen():
+    """Capture voice input and transcribe to text (French).
+    Returns:
+        (text, audio_data): text is the transcribed string, audio_data is the raw AudioData object.
+    """
     with sr.Microphone() as source:
         print("[Audio] Ecoute...")
         audio = recognizer.listen(source)
     try:
         text = recognizer.recognize_google(audio, language="fr-FR")
         print(f"[Audio] Utilisateur : {text}")
-        return text
+        return text, audio
     except Exception as exc:
         print(f"[Audio] Erreur de reconnaissance : {exc}")
-        return ""
+        return "", None
 
 
 def speak(text: str):
